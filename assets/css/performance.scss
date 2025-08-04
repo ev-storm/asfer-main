@@ -1,0 +1,31 @@
+// Оптимизации для улучшения производительности переходов
+
+// Принудительное создание слоев для GPU ускорения
+.gpu-accelerated {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+// Стабилизация для переходов страниц
+.page-transition {
+  transform: translateZ(0);
+  will-change: auto;
+}
+
+// Принудительное отключение анимаций
+.animation-disabled,
+.animation-disabled * {
+  animation: none !important;
+  transform: translateX(0vw) !important;
+  filter: none !important;
+  transition: none !important;
+}
+
+// Специальные правила для city-con элементов
+.city-con.animation-disabled,
+.city-con.animation-disabled * {
+  animation: none !important;
+  transform: translateX(0vw) !important;
+  filter: none !important;
+  transition: none !important;
+}

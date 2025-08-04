@@ -1,0 +1,340 @@
+@use "variables.scss" as *;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  transition: background-color $transition-duration $transition-timing,
+    border-color $transition-duration $transition-timing,
+    color $transition-duration $transition-timing;
+}
+.element::-webkit-scrollbar {
+  width: 0;
+}
+::-webkit-scrollbar {
+  width: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+body {
+  width: 100%;
+  text-rendering: optimizeSpeed;
+  line-height: 1.5;
+  font-family: "Montserrat", sans-serif;
+  // font-family: "TT Firs Neue", sans-serif;
+  // background: $bg-default;
+  color: #fff;
+  min-height: 100vh;
+}
+
+ul {
+  list-style: none;
+}
+a {
+  text-decoration: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  outline: none;
+}
+button {
+  background: transparent;
+  border-style: none;
+}
+.act-f {
+  font-family: "TTFirsNeue";
+  font-weight: 400;
+  color: #fff;
+}
+.btn {
+  background: $red;
+  border-style: none;
+  border-radius: 10vw;
+  font-family: "TTFirsNeue";
+  font-weight: 400;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  transition: $tran;
+}
+.btn:active {
+  scale: 0.95;
+}
+.container {
+  max-width: 1920px;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+// .block {
+//   width: 100%;
+//   height: 100%;
+//   margin: 0;
+//   background-image: url(/assets/img/back.jpg);
+//   position: relative;
+//   transition: all 0.5s cubic-bezier(0.86, 0, 0.07, 1);
+//   color: #fff;
+//   font-size: 2rem;
+//   scroll-snap-align: center;
+// }
+
+// Исключения для анимаций и лоадера
+.loader-overlay,
+.loader-image,
+.animate-* {
+  transition: none !important;
+}
+
+.b-2 {
+  position: relative;
+  height: fit-content;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.b-2 h1 {
+  width: 100%;
+  color: #fff;
+  text-align: center;
+  text-transform: uppercase;
+}
+.main-line {
+  position: relative;
+  z-index: 10;
+  margin: 4% 0 0 0;
+
+  // Неоновый эффект свечения
+  // filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8))
+  //   drop-shadow(0 0 20px rgba(255, 255, 255, 0.6))
+  //   drop-shadow(0 0 30px rgba(255, 255, 255, 0.4))
+  //   drop-shadow(0 0 40px rgba(255, 255, 255, 0.2));
+
+  // Альтернативный неоновый эффект с цветом
+  filter: drop-shadow(0 0 10px rgba(0, 183, 255, 0.8))
+    drop-shadow(0 0 10px rgba(0, 166, 255, 0.6))
+    drop-shadow(0 0 20px rgba(0, 255, 255, 0.4))
+    drop-shadow(0 0 30px rgba(0, 255, 255, 0.2));
+
+  // Анимация пульсации неонового свечения
+  animation: neonPulse 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes neonPulse {
+  0% {
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8))
+      drop-shadow(0 0 15px rgba(255, 255, 255, 0.6))
+      drop-shadow(0 0 25px rgba(255, 255, 255, 0.4))
+      drop-shadow(0 0 35px rgba(255, 255, 255, 0.2));
+  }
+  100% {
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.9))
+      drop-shadow(0 0 25px rgba(255, 255, 255, 0.7))
+      drop-shadow(0 0 35px rgba(255, 255, 255, 0.5))
+      drop-shadow(0 0 45px rgba(255, 255, 255, 0.3));
+  }
+}
+.img-1_b-2-con {
+  width: 100%;
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  margin: 5% 0;
+}
+.img-1_b-2-con h2 {
+  color: #fff;
+  text-transform: uppercase;
+  margin-right: 10%;
+  font-size: 30px;
+}
+.img-2_b-2-con {
+  width: 100%;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  position: absolute;
+  top: 20%;
+  z-index: 1;
+}
+.img-2_b-2-con h2 {
+  color: #fff;
+  text-transform: uppercase;
+  margin-left: 10%;
+  font-size: 30px;
+  text-align: right;
+}
+.img_b-2 {
+  width: 50%;
+  z-index: 1;
+  border-radius: 40px;
+}
+
+.img-2_b-2 {
+  margin: 10% 0 0 0;
+}
+
+.b-1 {
+  width: 100%;
+}
+.title-con {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+.title-img {
+  position: relative;
+  width: 70%;
+  height: 100%;
+}
+.title-con h1 {
+  color: #fff;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 90px;
+  transform: translateX(400px);
+}
+.title-img img {
+  height: 900px;
+  transform: translateY(-100px);
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+.title-img-1 {
+  opacity: 0;
+}
+
+.title-img-1,
+.title-img-2 {
+  opacity: 0;
+}
+
+.b-1 canvas {
+  transform: translateX(-10%);
+}
+
+.b-3 {
+  display: flex;
+  justify-content: start;
+  height: 100vh;
+  background-image: url(/assets/img/b-3_back.png);
+  background-position: center;
+  background-size: contain;
+}
+.mov-sq {
+  width: 30%;
+  height: 30%;
+  object-fit: cover;
+  object-position: end;
+  border-radius: 10px;
+  transition: width 0.6s ease-out, height 0.6s ease-out,
+    border-radius 0.6s ease-out;
+}
+.b-4 {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.swiper {
+  width: 80%;
+  height: 80%;
+  background: #03126040;
+  border-radius: 40px;
+}
+
+.swiper-slide {
+  text-align: center;
+  font-size: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem;
+  gap: 2rem;
+}
+
+.slide-text {
+  width: 45%;
+  text-align: left;
+}
+
+.slide-text h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: #fff;
+  font-family: "TTFirsNeue";
+  font-weight: 400;
+}
+
+.slide-text h2 {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+.slide-img-con {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  overflow: hidden;
+  background: transparent;
+  backdrop-filter: blur(10px);
+}
+
+.swiper-pagination {
+  position: absolute;
+  right: 2rem;
+  top: 50%;
+  left: 96.5% !important;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  z-index: 10;
+}
+
+.swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 0 !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: rgba(255, 255, 255, 1);
+  transform: scale(1.3);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.swiper-pagination-bullet:hover {
+  background: rgba(255, 255, 255, 0.8);
+  transform: scale(1.2);
+}
+.b-5 {
+  height: 100vh;
+}
